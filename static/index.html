@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>KYC — Macro Map</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="/static/styles.css"/>
+</head>
+<body>
+
+<div id="loading" class="loading-overlay">
+  <div class="spinner"></div>
+  <div class="loading-text">Building your macro map…<br/><span style="color:var(--t3);font-size:11px">Finlight news → market data → Claude analysis</span></div>
+</div>
+
+<div class="app-shell">
+
+  <!-- LEFT SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="page-logo"><div class="logo-dot"></div>KYC · Macro Map</div>
+      <div class="live-badge"><div class="live-dot"></div><span id="live-badge-label">Live signals</span></div>
+    </div>
+
+    <div class="sidebar-driver">
+      <div class="driver-selector-label">Macro Driver</div>
+      <div class="driver-pills" id="driver-pills"></div>
+    </div>
+
+    <div class="sidebar-headlines">
+      <div class="sidebar-headlines-header">
+        <div>
+          <div class="sidebar-headlines-title">Top Headlines</div>
+          <div class="sidebar-headlines-sub">Finlight · newest first</div>
+        </div>
+        <button type="button" id="reload-candidates-btn" class="btn-ghost">↺ Reload</button>
+      </div>
+      <div id="error" class="error-banner" hidden></div>
+      <div id="trigger-candidates-list" class="trigger-candidates-list"></div>
+    </div>
+
+    <div class="sidebar-footer">
+      <button id="refresh-btn" class="btn-ghost" style="width:100%;justify-content:center">Refresh all</button>
+    </div>
+  </aside>
+
+  <!-- RIGHT MAIN PANEL -->
+  <main class="main-panel">
+    <div class="main-header">
+      <div>
+        <div class="page-title" id="page-title">Select a headline →</div>
+        <div class="page-sub" id="page-sub">Personalized cascade impact</div>
+      </div>
+      <div class="page-time" id="page-time">—</div>
+    </div>
+
+    <div class="bento" id="bento">
+      <div class="empty-state">
+        <div class="empty-icon">📰</div>
+        <div class="empty-title">Choose a macro trigger</div>
+        <div class="empty-sub">Select a headline from the left panel to generate your personalized macro impact map.</div>
+      </div>
+    </div>
+
+    <div class="main-footer">
+      <span>KYC · Macro Map · Data for informational purposes only · Not investment advice</span>
+    </div>
+  </main>
+
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

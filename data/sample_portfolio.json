@@ -1,0 +1,49 @@
+{
+  "holdings": [
+    {
+      "symbol": "OIL",
+      "name": "Oil India",
+      "exchange": "NSE",
+      "shares": 45,
+      "value_inr": 20520
+    },
+    {
+      "symbol": "TCS",
+      "name": "TCS",
+      "exchange": "NSE",
+      "shares": 12,
+      "value_inr": 47052
+    },
+    {
+      "symbol": "RELIANCE",
+      "name": "Reliance Industries",
+      "exchange": "NSE",
+      "shares": 18,
+      "value_inr": 51246
+    },
+    {
+      "symbol": "HDFCBANK",
+      "name": "HDFC Bank",
+      "exchange": "NSE",
+      "shares": 30,
+      "value_inr": 49020
+    }
+  ],
+  "watchlist": [
+    {
+      "symbol": "OIL",
+      "name": "Oil India",
+      "notes": "Also held in portfolio — track macro crude impact"
+    },
+    {
+      "symbol": "UNOMINDA",
+      "name": "Uno Minda",
+      "notes": "Auto components — OEM and commodity exposure"
+    },
+    {
+      "symbol": "SYRMA",
+      "name": "Syrma SGS Technology",
+      "notes": "Electronics manufacturing — EMS, import and FX sensitive"
+    }
+  ]
+}

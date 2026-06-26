@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>KYC — Macro × Sector Heatmap</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="/static/styles.css"/>
+  <link rel="stylesheet" href="/static/heatmap.css"/>
+</head>
+<body class="heatmap-page">
+
+<div id="hm-loading" class="loading-overlay">
+  <div class="spinner"></div>
+  <div class="loading-text">
+    Analysing macro × sector matrix…
+    <br/><span style="color:var(--t3);font-size:11px">Claude is scoring 48 driver–sector combinations</span>
+  </div>
+</div>
+
+<div class="hm-shell">
+
+  <!-- TOP HEADER BAR -->
+  <header class="hm-header">
+    <div class="hm-header-left">
+      <div class="page-logo"><div class="logo-dot"></div>KYC · Macro Heatmap</div>
+      <div class="hm-title">Macro Driver × Sector Impact Matrix</div>
+      <div class="hm-sub">How each macro theme ripples across Indian equity sectors</div>
+    </div>
+    <div class="hm-header-right">
+      <div id="hm-timestamp" class="page-time">—</div>
+      <div class="hm-legend">
+        <span class="hm-leg-item"><span class="hm-leg-dot" style="background:var(--up)"></span>Tailwind</span>
+        <span class="hm-leg-item"><span class="hm-leg-dot" style="background:var(--dn)"></span>Headwind</span>
+        <span class="hm-leg-item"><span class="hm-leg-dot" style="background:var(--amber)"></span>Mixed</span>
+        <span class="hm-leg-item"><span class="hm-leg-dot" style="background:var(--nt)"></span>Neutral</span>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <button id="hm-refresh-btn" class="btn-ghost">↺ Refresh</button>
+        <a href="/" class="btn-ghost">← Macro Map</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ERROR BANNER -->
+  <div id="hm-error" class="error-banner" style="margin:0 24px" hidden></div>
+
+  <!-- HEATMAP CONTAINER -->
+  <div class="hm-body">
+    <div id="hm-grid-wrap" class="hm-grid-wrap">
+      <!-- rendered by JS -->
+    </div>
+
+    <!-- DETAIL PANEL (shown on cell click) -->
+    <div id="hm-detail" class="hm-detail" hidden>
+      <div class="hm-detail-header">
+        <div>
+          <div id="hm-detail-title" class="hm-detail-title"></div>
+          <div id="hm-detail-sub" class="hm-detail-sub"></div>
+        </div>
+        <button class="btn-ghost" id="hm-detail-close">✕</button>
+      </div>
+      <div id="hm-detail-body" class="hm-detail-body"></div>
+    </div>
+  </div>
+
+  <footer class="main-footer">
+    <span>KYC · Macro Heatmap · Claude analysis · Not investment advice · Data for informational purposes only</span>
+  </footer>
+
+</div>
+
+<script src="/static/heatmap.js"></script>
+</body>
+</html>

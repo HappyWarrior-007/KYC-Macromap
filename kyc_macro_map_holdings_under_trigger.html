@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>KYC — Macro Map</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#0e0f11;
+  --s1:#141518;
+  --s2:#1a1b1f;
+  --s3:#212226;
+  --border:#2a2b30;
+  --border2:#333438;
+  --t1:#f0f0ed;
+  --t2:#9a9994;
+  --t3:#5a5956;
+  --t4:#3a3937;
+  --up:#4ade80;
+  --up-bg:rgba(74,222,128,.08);
+  --up-bd:rgba(74,222,128,.18);
+  --dn:#f87171;
+  --dn-bg:rgba(248,113,113,.08);
+  --dn-bd:rgba(248,113,113,.18);
+  --nt:#94a3b8;
+  --nt-bg:rgba(148,163,184,.08);
+  --nt-bd:rgba(148,163,184,.16);
+  --amber:#fbbf24;
+  --amber-bg:rgba(251,191,36,.08);
+  --amber-bd:rgba(251,191,36,.18);
+  --blue:#60a5fa;
+  --blue-bg:rgba(96,165,250,.08);
+  --blue-bd:rgba(96,165,250,.18);
+  --mono:'DM Mono',monospace;
+  --sans:'DM Sans',sans-serif;
+}
+body{
+  background:var(--bg);
+  font-family:var(--sans);
+  color:var(--t1);
+  min-height:100vh;
+  padding:28px;
+}
+
+/* ── PAGE HEADER ── */
+.page-header{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  margin-bottom:24px;
+}
+.page-logo{
+  font-family:var(--mono);
+  font-size:13px;
+  color:var(--t3);
+  margin-bottom:8px;
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+.logo-dot{width:5px;height:5px;background:var(--amber);border-radius:50%;}
+.page-title{
+  font-size:22px;
+  font-weight:500;
+  color:var(--t1);
+  letter-spacing:-.4px;
+  margin-bottom:4px;
+}
+.page-sub{
+  font-size:13px;
+  color:var(--t3);
+  font-family:var(--mono);
+}
+.page-meta{
+  text-align:right;
+}
+.page-time{
+  font-size:11px;
+  font-family:var(--mono);
+  color:var(--t3);
+  margin-bottom:6px;
+}
+.live-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  font-size:10px;
+  font-family:var(--mono);
+  color:var(--amber);
+  background:var(--amber-bg);
+  border:1px solid var(--amber-bd);
+  border-radius:99px;
+  padding:3px 10px;
+}
+.live-dot{
+  width:5px;height:5px;
+  background:var(--amber);
+  border-radius:50%;
+  animation:blink 2s infinite;
+}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:.2;}}
+
+/* ── BENTO GRID ── */
+.bento{
+  display:grid;
+  grid-template-columns:repeat(12,1fr);
+  grid-auto-rows:auto;
+  gap:10px;
+}
+
+/* ── TILE BASE ── */
+.tile{
+  background:var(--s1);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:18px;
+  position:relative;
+  overflow:hidden;
+  transition:border-color .2s;
+}
+.tile:hover{border-color:var(--border2);}
+
+/* Grid spans */
+.c3{grid-column:span 3;}
+.c4{grid-column:span 4;}
+.c5{grid-column:span 5;}
+.c6{grid-column:span 6;}
+.c7{grid-column:span 7;}
+.c8{grid-column:span 8;}
+.c9{grid-column:span 9;}
+.c12{grid-column:span 12;}
+
+/* ── TILE ATOMS ── */
+.tile-eyebrow{
+  font-size:9px;
+  font-family:var(--mono);
+  color:var(--t3);
+  text-transform:uppercase;
+  letter-spacing:.1em;
+  margin-bottom:10px;
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+.eyebrow-line{
+  flex:1;
+  height:1px;
+  background:var(--border);
+}
+.tile-val{
+  font-size:36px;
+  font-weight:500;
+  line-height:1;
+  letter-spacing:-1.5px;
+  font-variant-numeric:tabular-nums;
+  margin-bottom:4px;
+}
+.tile-label{
+  font-size:12px;
+  color:var(--t2);
+  line-height:1.5;
+}
+.tile-label strong{
+  font-weight:500;
+  color:var(--t1);
+}
+.badge{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  font-size:10px;
+  font-weight:500;
+  font-family:var(--mono);
+  padding:3px 8px;
+  border-radius:99px;
+}
+.badge-up{background:var(--up-bg);color:var(--up);border:1px solid var(--up-bd);}
+.badge-dn{background:var(--dn-bg);color:var(--dn);border:1px solid var(--dn-bd);}
+.badge-nt{background:var(--nt-bg);color:var(--nt);border:1px solid var(--nt-bd);}
+.badge-amber{background:var(--amber-bg);color:var(--amber);border:1px solid var(--amber-bd);}
+.badge-blue{background:var(--blue-bg);color:var(--blue);border:1px solid var(--blue-bd);}
+
+/* ── TRIGGER TILE (top left hero) ── */
+.trigger-tile{
+  background:linear-gradient(135deg,#1a1400 0%,#0e0f11 60%);
+  border-color:var(--amber-bd);
+}
+.trigger-tile::before{
+  content:'';
+  position:absolute;
+  width:200px;height:200px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(251,191,36,.06) 0%,transparent 70%);
+  top:-60px;right:-60px;
+  pointer-events:none;
+}
+.trigger-source{
+  font-size:10px;
+  font-family:var(--mono);
+  color:var(--amber);
+  margin-bottom:12px;
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+.trigger-icon{
+  font-size:32px;
+  margin-bottom:10px;
+  display:block;
+}
+.trigger-event{
+  font-size:17px;
+  font-weight:500;
+  color:var(--t1);
+  line-height:1.35;
+  letter-spacing:-.3px;
+  margin-bottom:10px;
+}
+.trigger-detail{
+  font-size:12px;
+  color:var(--t2);
+  line-height:1.6;
+  margin-bottom:12px;
+}
+
+/* ── GLOBAL SIGNAL TILE ── */
+.signal-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:8px 0;
+  border-bottom:1px solid var(--border);
+}
+.signal-row:last-child{border-bottom:none;}
+.signal-name{font-size:13px;font-weight:500;color:var(--t1);}
+.signal-sub{font-size:10px;font-family:var(--mono);color:var(--t3);margin-top:1px;}
+.signal-right{text-align:right;}
+.signal-val{font-size:14px;font-weight:500;font-family:var(--mono);font-variant-numeric:tabular-nums;}
+.signal-chg{font-size:10px;font-family:var(--mono);margin-top:1px;}
+
+/* ── CASCADE ARROW TILE ── */
+.cascade-tile{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:var(--bg);
+  border:none;
+  padding:0;
+}
+.cascade-arrow{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:6px;
+}
+.arrow-line{
+  width:1px;
+  height:40px;
+  background:linear-gradient(to bottom,var(--amber-bd),var(--border));
+}
+.arrow-head{
+  width:0;height:0;
+  border-left:5px solid transparent;
+  border-right:5px solid transparent;
+  border-top:7px solid var(--border2);
+}
+.arrow-label{
+  font-size:9px;
+  font-family:var(--mono);
+  color:var(--t4);
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  writing-mode:horizontal-tb;
+}
+
+/* ── SECTOR IMPACT TILE ── */
+.sector-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+}
+.sector-cell{
+  background:var(--s2);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:11px 12px;
+  cursor:pointer;
+  transition:border-color .15s;
+}
+.sector-cell:hover{border-color:var(--border2);}
+.sector-cell.impact-high{border-color:var(--up-bd);background:var(--up-bg);}
+.sector-cell.impact-neg{border-color:var(--dn-bd);background:var(--dn-bg);}
+.sector-cell.impact-med{border-color:var(--amber-bd);background:var(--amber-bg);}
+.sector-cell.impact-low{border-color:var(--nt-bd);}
+.sc-name{font-size:12px;font-weight:500;color:var(--t1);margin-bottom:3px;}
+.sc-impact{font-size:10px;color:var(--t2);line-height:1.4;margin-bottom:6px;}
+.sc-footer{display:flex;justify-content:space-between;align-items:center;}
+.sc-stocks{font-size:9px;font-family:var(--mono);color:var(--t3);}
+
+/* ── STOCK LIST TILE ── */
+.stock-list{display:flex;flex-direction:column;gap:6px;}
+.stock-item{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:9px 11px;
+  background:var(--s2);
+  border:1px solid var(--border);
+  border-radius:9px;
+  cursor:pointer;
+  transition:border-color .15s;
+}
+.stock-item:hover{border-color:var(--border2);}
+.stock-item.highlight{border-color:var(--up-bd);background:var(--up-bg);}
+.stock-item.warning{border-color:var(--dn-bd);background:var(--dn-bg);}
+.si-icon{
+  width:28px;height:28px;
+  border-radius:7px;
+  background:var(--s3);
+  display:flex;align-items:center;justify-content:center;
+  font-size:9px;font-family:var(--mono);font-weight:500;
+  color:var(--t2);flex-shrink:0;
+}
+.si-info{flex:1;min-width:0;}
+.si-name{font-size:12px;font-weight:500;color:var(--t1);}
+.si-reason{font-size:10px;color:var(--t2);margin-top:1px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.si-right{text-align:right;flex-shrink:0;}
+.si-impact{font-size:11px;font-weight:500;font-family:var(--mono);}
+.si-type{font-size:9px;font-family:var(--mono);color:var(--t3);margin-top:1px;}
+
+/* ── CURRENCY TILE ── */
+.currency-row{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin-bottom:8px;
+}
+.currency-from,.currency-to{
+  flex:1;
+  background:var(--s2);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:10px;
+  text-align:center;
+}
+.curr-code{font-size:10px;font-family:var(--mono);color:var(--t3);margin-bottom:4px;}
+.curr-val{font-size:18px;font-weight:500;font-family:var(--mono);font-variant-numeric:tabular-nums;}
+.currency-arrow{font-size:14px;color:var(--t3);}
+
+/* ── IMPACT SUMMARY TILE ── */
+.impact-summary-tile{
+  background:linear-gradient(135deg,#0a1a10 0%,#0e0f11 70%);
+  border-color:var(--up-bd);
+}
+.impact-summary-tile::before{
+  content:'';
+  position:absolute;
+  width:180px;height:180px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(74,222,128,.05) 0%,transparent 70%);
+  bottom:-60px;right:-40px;
+  pointer-events:none;
+}
+.impact-breakdown{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  margin-top:12px;
+}
+.ibd-row{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.ibd-label{font-size:11px;color:var(--t2);width:80px;flex-shrink:0;}
+.ibd-bar{flex:1;height:4px;background:var(--s3);border-radius:2px;overflow:hidden;}
+.ibd-fill{height:100%;border-radius:2px;}
+.ibd-val{font-size:10px;font-family:var(--mono);width:32px;text-align:right;}
+
+/* ── FII TILE ── */
+.fii-visual{
+  display:flex;
+  align-items:flex-end;
+  gap:4px;
+  height:50px;
+  margin:12px 0 8px;
+}
+.fii-bar{
+  flex:1;
+  border-radius:3px 3px 0 0;
+  min-height:4px;
+}
+
+/* ── CHAIN TILE ── */
+.chain{
+  display:flex;
+  align-items:center;
+  gap:0;
+  overflow-x:auto;
+  scrollbar-width:none;
+}
+.chain-node{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  flex-shrink:0;
+}
+.chain-icon{
+  width:38px;height:38px;
+  border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;
+  margin-bottom:6px;
+  border:1px solid var(--border);
+}
+.chain-name{font-size:10px;font-family:var(--mono);color:var(--t2);text-align:center;max-width:60px;line-height:1.3;}
+.chain-val{font-size:10px;font-family:var(--mono);font-weight:500;margin-top:3px;}
+.chain-arrow{
+  font-size:12px;
+  color:var(--border2);
+  margin:0 6px;
+  margin-bottom:20px;
+  flex-shrink:0;
+}
+
+/* ── YOUR HOLDINGS TILE ── */
+.holding-impact-row{
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  padding:9px 0;
+  border-bottom:1px solid var(--border);
+}
+.holding-impact-row:last-child{border-bottom:none;}
+.hir-icon{
+  width:26px;height:26px;
+  border-radius:6px;
+  background:var(--s2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:8px;font-family:var(--mono);
+  color:var(--t2);flex-shrink:0;
+  margin-top:1px;
+}
+.hir-body{flex:1;}
+.hir-name{font-size:12px;font-weight:500;color:var(--t1);}
+.hir-text{font-size:11px;color:var(--t2);margin-top:2px;line-height:1.45;}
+.hir-right{flex-shrink:0;}
+
+/* ── DIVIDER LINE ── */
+.section-label{
+  grid-column:span 12;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-top:4px;
+}
+.section-label-text{
+  font-size:10px;
+  font-family:var(--mono);
+  color:var(--t4);
+  text-transform:uppercase;
+  letter-spacing:.1em;
+  white-space:nowrap;
+}
+.section-label-line{
+  flex:1;
+  height:1px;
+  background:var(--border);
+}
+</style>
+</head>
+<body>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <div>
+    <div class="page-logo"><div class="logo-dot"></div>KYC · Macro Map</div>
+    <div class="page-title">West Asia tensions → Crude spike</div>
+    <div class="page-sub">Cascade impact across your portfolio · Wednesday 9 April</div>
+  </div>
+  <div class="page-meta">
+    <div class="page-time">9:42 AM IST · Pre-market</div>
+    <div class="live-badge"><div class="live-dot"></div>Live signals</div>
+  </div>
+</div>
+
+<div class="bento">
+
+  <!-- ══════════════════════════
+       ROW 1 — TRIGGER + GLOBAL
+  ══════════════════════════ -->
+
+  <!-- TRIGGER EVENT -->
+  <div class="tile trigger-tile c4">
+    <div class="trigger-source">
+      <span>⚡</span> Macro trigger · Geopolitical
+    </div>
+    <span class="trigger-icon">🌍</span>
+    <div class="trigger-event">Trump calls Iran peace proposal "totally unacceptable"</div>
+    <div class="trigger-detail">West Asia tensions escalate sharply overnight. Markets pricing in sustained supply disruption risk across Gulf crude shipping routes.</div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+      <span class="badge badge-amber">Breaking · 6:14 AM IST</span>
+      <span class="badge badge-nt">Reuters · Bloomberg</span>
+    </div>
+  </div>
+
+  
+<!-- ══════════════════════════
+       SECTION LABEL — HOLDINGS
+  ══════════════════════════ -->
+  <div class="section-label">
+    <div class="section-label-text">Your holdings</div>
+    <div class="section-label-line"></div>
+    <div class="section-label-text">How this event specifically affects what you own</div>
+    <div class="section-label-line"></div>
+  </div>
+
+  <!-- ══════════════════════════
+       ROW 4 — YOUR HOLDINGS
+  ══════════════════════════ -->
+
+  <!-- Holdings impact -->
+  <div class="tile c6">
+    <div class="tile-eyebrow">Direct holdings <div class="eyebrow-line"></div></div>
+    <div class="holding-impact-row">
+      <div class="hir-icon">OIL</div>
+      <div class="hir-body">
+        <div class="hir-name">Oil India · 45 shares · ₹20,520</div>
+        <div class="hir-text">Upstream producer — sells crude at market price. $104 Brent is high-margin territory. Rupee weakness adds another ₹ per barrel on top. Strong position heading into May 13 results.</div>
+      </div>
+      <div class="hir-right"><span class="badge badge-up">↑ Strong</span></div>
+    </div>
+    <div class="holding-impact-row">
+      <div class="hir-icon">TCS</div>
+      <div class="hir-body">
+        <div class="hir-name">TCS · 12 shares · ₹47,052</div>
+        <div class="hir-text">Dollar revenues, rupee costs. ₹95.31/$ adds meaningful margin uplift. IT sector typically sees rotation inflow when crude spikes — investors hedge via dollar earners.</div>
+      </div>
+      <div class="hir-right"><span class="badge badge-up">↑ Tailwind</span></div>
+    </div>
+    <div class="holding-impact-row">
+      <div class="hir-icon">RIL</div>
+      <div class="hir-body">
+        <div class="hir-name">Reliance · 18 shares · ₹51,246</div>
+        <div class="hir-text">Mixed — O2C benefits from refining margins but retail division already under margin pressure. Higher crude adds input cost risk to chemicals feedstock. Watch Q3 guidance.</div>
+      </div>
+      <div class="hir-right"><span class="badge badge-amber">→ Mixed</span></div>
+    </div>
+    <div class="holding-impact-row">
+      <div class="hir-icon">HDFC</div>
+      <div class="hir-body">
+        <div class="hir-name">HDFC Bank · 30 shares · ₹49,020</div>
+        <div class="hir-text">No direct crude exposure. FII outflows weigh on large-cap financials broadly. Rate cut timeline pushed further if oil-driven inflation persists — NIM expansion delayed.</div>
+      </div>
+      <div class="hir-right"><span class="badge badge-dn">↓ Watch</span></div>
+    </div>
+  </div>
+
+  <!-- Indirect + Watchlist -->
+  <div style="grid-column:span 6;display:flex;flex-direction:column;gap:10px;">
+
+    <!-- Watchlist stocks -->
+    <div class="tile" style="flex:1;">
+      <div class="tile-eyebrow">Stocks to watch today <div class="eyebrow-line"></div></div>
+      <div class="stock-list">
+        <div class="stock-item highlight">
+          <div class="si-icon">ONGC</div>
+          <div class="si-info">
+            <div class="si-name">ONGC</div>
+            <div class="si-reason">Upstream producer. Same crude tailwind as Oil India.</div>
+          </div>
+          <div class="si-right">
+            <div class="si-impact" style="color:var(--up);">↑ Positive</div>
+            <div class="si-type">Not held</div>
+          </div>
+        </div>
+        <div class="stock-item warning">
+          <div class="si-icon">BPCL</div>
+          <div class="si-info">
+            <div class="si-name">BPCL</div>
+            <div class="si-reason">Downstream refiner — buys crude at $104. Margin risk.</div>
+          </div>
+          <div class="si-right">
+            <div class="si-impact" style="color:var(--dn);">↓ Risk</div>
+            <div class="si-type">Not held</div>
+          </div>
+        </div>
+        <div class="stock-item warning">
+          <div class="si-icon">INDIGO</div>
+          <div class="si-info">
+            <div class="si-name">IndiGo</div>
+            <div class="si-reason">Jet fuel costs surge. Every $10 crude = major opex hit.</div>
+          </div>
+          <div class="si-right">
+            <div class="si-impact" style="color:var(--dn);">↓ Risk</div>
+            <div class="si-type">Not held</div>
+          </div>
+        </div>
+        <div class="stock-item">
+          <div class="si-icon">INFY</div>
+          <div class="si-info">
+            <div class="si-name">Infosys</div>
+            <div class="si-reason">Dollar earner. Rupee at ₹95.31 lifts export margins.</div>
+          </div>
+          <div class="si-right">
+            <div class="si-impact" style="color:var(--up);">↑ Tailwind</div>
+            <div class="si-type">Not held</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Key watch tile -->
+    <div class="tile" style="background:var(--s2);">
+      <div class="tile-eyebrow">Key watch <div class="eyebrow-line"></div></div>
+      <div style="display:flex;flex-direction:column;gap:6px;">
+        <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--t2);">
+          <span style="color:var(--amber);">📅</span> Oil India results · <strong style="color:var(--t1);">May 13</strong> · 2 days
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--t2);">
+          <span style="color:var(--blue);">🏛️</span> OPEC response to crude spike · <strong style="color:var(--t1);">Watch</strong>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--t2);">
+          <span style="color:var(--dn);">📉</span> RBI commentary on rupee · <strong style="color:var(--t1);">Awaited</strong>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--t2);">
+          <span style="color:var(--nt);">🌐</span> Iran response to Trump statement · <strong style="color:var(--t1);">Fluid</strong>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  
+<!-- GLOBAL SIGNALS -->
+  <div class="tile c5">
+    <div class="tile-eyebrow">Global signals <div class="eyebrow-line"></div></div>
+    <div class="signal-row">
+      <div>
+        <div class="signal-name">Brent Crude</div>
+        <div class="signal-sub">ICE Futures · USD/barrel</div>
+      </div>
+      <div class="signal-right">
+        <div class="signal-val" style="color:var(--dn);">$104.20</div>
+        <div class="signal-chg" style="color:var(--dn);">↑ +2.7% today</div>
+      </div>
+    </div>
+    <div class="signal-row">
+      <div>
+        <div class="signal-name">Nifty 50</div>
+        <div class="signal-sub">NSE · Pre-market signal</div>
+      </div>
+      <div class="signal-right">
+        <div class="signal-val" style="color:var(--dn);">22,042</div>
+        <div class="signal-chg" style="color:var(--dn);">↓ -1.48%</div>
+      </div>
+    </div>
+    <div class="signal-row">
+      <div>
+        <div class="signal-name">USD/INR</div>
+        <div class="signal-sub">RBI reference rate</div>
+      </div>
+      <div class="signal-right">
+        <div class="signal-val" style="color:var(--dn);">₹95.31</div>
+        <div class="signal-chg" style="color:var(--dn);">Record low</div>
+      </div>
+    </div>
+    <div class="signal-row">
+      <div>
+        <div class="signal-name">FII outflow</div>
+        <div class="signal-sub">Cash segment · Today</div>
+      </div>
+      <div class="signal-right">
+        <div class="signal-val" style="color:var(--dn);">-₹8,438cr</div>
+        <div class="signal-chg" style="color:var(--dn);">Net sell</div>
+      </div>
+    </div>
+    <div class="signal-row">
+      <div>
+        <div class="signal-name">VIX India</div>
+        <div class="signal-sub">Fear index</div>
+      </div>
+      <div class="signal-right">
+        <div class="signal-val" style="color:var(--amber);">18.4</div>
+        <div class="signal-chg" style="color:var(--amber);">↑ +22% spike</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CURRENCY TILE -->
+  <div class="tile c3">
+    <div class="tile-eyebrow">Currency <div class="eyebrow-line"></div></div>
+    <div class="currency-row">
+      <div class="currency-from">
+        <div class="curr-code">USD</div>
+        <div class="curr-val">1.00</div>
+      </div>
+      <div class="currency-arrow">→</div>
+      <div class="currency-to">
+        <div class="curr-code">INR</div>
+        <div class="curr-val" style="color:var(--dn);">95.31</div>
+      </div>
+    </div>
+    <div class="badge badge-dn" style="margin-bottom:10px;">Record low rupee</div>
+    <div class="tile-label">Dollar-earning companies benefit. Import-heavy sectors under pressure. Oil bought in USD — refining margins squeezed.</div>
+  </div>
+
+  <!-- ══════════════════════════
+       SECTION LABEL — CASCADE
+  ══════════════════════════ -->
+  <div class="section-label">
+    <div class="section-label-text">Event cascade</div>
+    <div class="section-label-line"></div>
+    <div class="section-label-text">How this ripples through the market</div>
+    <div class="section-label-line"></div>
+  </div>
+
+  <!-- ══════════════════════════
+       ROW 2 — CASCADE CHAIN
+  ══════════════════════════ -->
+
+  <!-- FULL WIDTH CHAIN -->
+  <div class="tile c12" style="padding:20px 24px;">
+    <div class="tile-eyebrow" style="margin-bottom:16px;">Cascade chain <div class="eyebrow-line"></div></div>
+    <div class="chain">
+      <div class="chain-node">
+        <div class="chain-icon" style="background:var(--amber-bg);border-color:var(--amber-bd);">🌍</div>
+        <div class="chain-name">West Asia tensions</div>
+        <div class="chain-val" style="color:var(--amber);">Trigger</div>
+      </div>
+      <div class="chain-arrow">→</div>
+      <div class="chain-node">
+        <div class="chain-icon" style="background:var(--dn-bg);border-color:var(--dn-bd);">🛢️</div>
+        <div class="chain-name">Brent crude $104</div>
+        <div class="chain-val" style="color:var(--dn);">+2.7%</div>
+      </div>
+      <div class="chain-arrow">→</div>
+      <div class="chain-node">
+        <div class="chain-icon" style="background:var(--dn-bg);border-color:var(--dn-bd);">💱</div>
+        <div class="chain-name">Rupee ₹95.31</div>
+        <div class="chain-val" style="color:var(--dn);">Record low</div>
+      </div>
+      <div class="chain-arrow">→</div>
+      <div class="chain-node">
+        <div class="chain-icon" style="background:var(--dn-bg);border-color:var(--dn-bd);">🏦</div>
+        <div class="chain-name">FII sell-off</div>
+        <div class="chain-val" style="color:var(--dn);">-₹8,438cr</div>
+      </div>
+      <div class="chain-arrow">→</div>
+      <div class="chain-node">
+        <div class="chain-icon" style="background:var(--nt-bg);border-color:var(--nt-bd);">📊</div>
+        <div class="chain-name">Nifty 50</div>
+        <div class="chain-val" style="color:var(--dn);">-1.48%</div>
+      </div>
+      <div class="chain-arrow">→</div>
+      <div class="chain-node">
+        <div class="chain-icon" style="background:var(--up-bg);border-color:var(--up-bd);">⛽</div>
+        <div class="chain-name">Energy producers</div>
+        <div class="chain-val" style="color:var(--up);">Benefit</div>
+      </div>
+      <div class="chain-arrow">→</div>
+      <div class="chain-node">
+        <div class="chain-icon" style="background:var(--dn-bg);border-color:var(--dn-bd);">🏭</div>
+        <div class="chain-name">Refiners / airlines</div>
+        <div class="chain-val" style="color:var(--dn);">Cost rise</div>
+      </div>
+      <div class="chain-arrow">→</div>
+      <div class="chain-node">
+        <div class="chain-icon" style="background:var(--up-bg);border-color:var(--up-bd);">💻</div>
+        <div class="chain-name">IT exporters</div>
+        <div class="chain-val" style="color:var(--up);">$ tailwind</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════
+       SECTION LABEL — SECTORS
+  ══════════════════════════ -->
+  <div class="section-label">
+    <div class="section-label-text">Sector impact</div>
+    <div class="section-label-line"></div>
+  </div>
+
+  <!-- ══════════════════════════
+       ROW 3 — SECTOR GRID
+  ══════════════════════════ -->
+
+  <!-- SECTOR IMPACT -->
+  <div class="tile c7">
+    <div class="tile-eyebrow">Sectors affected <div class="eyebrow-line"></div></div>
+    <div class="sector-grid">
+      <div class="sector-cell impact-high">
+        <div class="sc-name">Energy — Upstream</div>
+        <div class="sc-impact">Crude producers directly benefit from $104 oil. Revenue per barrel rises.</div>
+        <div class="sc-footer">
+          <div class="sc-stocks">OIL, ONGC, CAIRN</div>
+          <span class="badge badge-up">↑ Positive</span>
+        </div>
+      </div>
+      <div class="sector-cell impact-neg">
+        <div class="sc-name">Aviation</div>
+        <div class="sc-impact">Jet fuel ~40% of operating cost. Every $10 rise = ₹2,800cr industry cost.</div>
+        <div class="sc-footer">
+          <div class="sc-stocks">INDIGO, SPICEJET</div>
+          <span class="badge badge-dn">↓ Pressure</span>
+        </div>
+      </div>
+      <div class="sector-cell impact-neg">
+        <div class="sc-name">Downstream Refining</div>
+        <div class="sc-impact">Buy crude at $104, sell refined products — margin squeeze if retail prices frozen.</div>
+        <div class="sc-footer">
+          <div class="sc-stocks">BPCL, HPCL, IOC</div>
+          <span class="badge badge-dn">↓ Watch</span>
+        </div>
+      </div>
+      <div class="sector-cell impact-high">
+        <div class="sc-name">IT Services</div>
+        <div class="sc-impact">Dollar revenues, rupee costs. ₹95.31 adds ~2% to margins for every export rupee.</div>
+        <div class="sc-footer">
+          <div class="sc-stocks">TCS, INFY, WIPRO</div>
+          <span class="badge badge-up">↑ Tailwind</span>
+        </div>
+      </div>
+      <div class="sector-cell impact-med">
+        <div class="sc-name">Chemicals / Paints</div>
+        <div class="sc-impact">Crude is feedstock. Input costs rise. Margin pressure if price pass-through is slow.</div>
+        <div class="sc-footer">
+          <div class="sc-stocks">ASIANPAINT, PIDILITE</div>
+          <span class="badge badge-amber">→ Monitor</span>
+        </div>
+      </div>
+      <div class="sector-cell impact-low">
+        <div class="sc-name">Banking / BFSI</div>
+        <div class="sc-impact">Indirect — inflation risk could delay rate cuts. FII outflow affects liquidity.</div>
+        <div class="sc-footer">
+          <div class="sc-stocks">HDFC, ICICI, AXIS</div>
+          <span class="badge badge-nt">→ Neutral</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- IMPACT SUMMARY + FII -->
+  <div style="grid-column:span 5;display:flex;flex-direction:column;gap:10px;">
+
+    <!-- Impact summary -->
+    <div class="tile impact-summary-tile" style="flex:1;">
+      <div class="tile-eyebrow" style="color:var(--up);">Portfolio impact <div class="eyebrow-line" style="background:var(--up-bd);"></div></div>
+      <div class="tile-val" style="color:var(--up);font-size:28px;">Mixed</div>
+      <div class="tile-label" style="margin-bottom:0;">2 holdings benefit · 1 under pressure · 1 neutral</div>
+      <div class="impact-breakdown">
+        <div class="ibd-row">
+          <div class="ibd-label" style="color:var(--up);">Positive</div>
+          <div class="ibd-bar"><div class="ibd-fill" style="width:60%;background:var(--up);opacity:.7;"></div></div>
+          <div class="ibd-val" style="color:var(--up);">2</div>
+        </div>
+        <div class="ibd-row">
+          <div class="ibd-label" style="color:var(--dn);">Pressure</div>
+          <div class="ibd-bar"><div class="ibd-fill" style="width:25%;background:var(--dn);opacity:.7;"></div></div>
+          <div class="ibd-val" style="color:var(--dn);">1</div>
+        </div>
+        <div class="ibd-row">
+          <div class="ibd-label" style="color:var(--nt);">Neutral</div>
+          <div class="ibd-bar"><div class="ibd-fill" style="width:25%;background:var(--nt);opacity:.5;"></div></div>
+          <div class="ibd-val" style="color:var(--nt);">1</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FII flow -->
+    <div class="tile" style="flex:none;">
+      <div class="tile-eyebrow">FII flow today <div class="eyebrow-line"></div></div>
+      <div class="tile-val" style="color:var(--dn);font-size:24px;">-₹8,438cr</div>
+      <div class="fii-visual">
+        <div class="fii-bar" style="height:80%;background:var(--up-bg);border:1px solid var(--up-bd);"></div>
+        <div class="fii-bar" style="height:60%;background:var(--up-bg);border:1px solid var(--up-bd);"></div>
+        <div class="fii-bar" style="height:45%;background:var(--nt-bg);border:1px solid var(--nt-bd);"></div>
+        <div class="fii-bar" style="height:30%;background:var(--nt-bg);border:1px solid var(--nt-bd);"></div>
+        <div class="fii-bar" style="height:100%;background:var(--dn-bg);border:1px solid var(--dn-bd);"></div>
+      </div>
+      <div class="tile-label">Largest single-day outflow in 6 weeks. Large-cap stocks bearing the brunt — FIIs rotating out of Indian equities on geopolitical risk.</div>
+    </div>
+
+  </div>
+
+  <!-- ══════════════════════════
+       FOOTER ROW
+  ══════════════════════════ -->
+  <div class="tile c12" style="background:var(--bg);border-color:var(--border);display:flex;justify-content:space-between;align-items:center;padding:12px 18px;">
+    <div style="font-size:11px;font-family:var(--mono);color:var(--t4);">KYC · Macro Map · Data for informational purposes only · Not SEBI registered · Not investment advice</div>
+    <div style="font-size:11px;font-family:var(--mono);color:var(--t4);">Sources: Reuters · Bloomberg · NSE · RBI · ICE Futures</div>
+  </div>
+
+</div><!-- end bento -->
+
+</body>
+</html>
